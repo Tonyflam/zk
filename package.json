@@ -1,0 +1,23 @@
+{
+  "name": "astraea",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Astraea — sealed-bid, uniform-price call auctions on Stellar with ZK-proven fair clearing.",
+  "scripts": {
+    "build:circuit": "bash scripts/build_circuit.sh",
+    "demo": "node scripts/demo.js",
+    "export": "node scripts/export_verifier.js",
+    "test:cheat": "node scripts/cheat_tests.js",
+    "test": "node scripts/cheat_tests.js",
+    "demo:testnet": "bash scripts/demo_testnet.sh"
+  },
+  "dependencies": {
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "snarkjs": "^0.7.5"
+  },
+  "devDependencies": {
+    "ffjavascript": "^0.3.0"
+  }
+}

@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# local toolchain binaries (downloaded by scripts/setup.sh)
+.bin/
+
+# circuit + proof build artifacts
+build/
+*.zkey
+*.ptau
+*.wtns
+*.r1cs
+*.sym
+
+# rust / soroban
+target/
+**/target/
+
+# frontend build output
+frontend/dist/
+
+# misc
+.DS_Store
+*.log
+
+# frontend runtime artifacts (copied from build/) — keep these tracked so the
+# web demo works on clone; proving key is needed for in-browser proving.
+!frontend/public/auction_clear_final.zkey
+
+# internal competitive analysis — do not publish
+hackathons.md

@@ -1,0 +1,22 @@
+{
+  "name": "astraea-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Astraea — interactive sealed-bid auction with in-browser Groth16 proving and live on-chain verification on Stellar.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "copy:artifacts": "cp ../build/auction_clear_js/auction_clear.wasm public/ && cp ../build/auction_clear_final.zkey public/ && cp ../build/verification_key.json public/ && cp ../deployments/testnet.json public/"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.1.0",
+    "circomlibjs": "^0.1.7",
+    "snarkjs": "^0.7.5"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7",
+    "vite-plugin-node-polyfills": "^0.23.0"
+  }
+}

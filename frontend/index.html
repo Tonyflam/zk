@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astraea — Sealed bids. One fair price. Proven on Stellar.</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">⚖</span>
+          <div>
+            <h1>Astraea</h1>
+            <p class="tagline">Sealed bids. One fair price. <strong>Proven on Stellar.</strong></p>
+          </div>
+        </div>
+        <a id="contract-badge" class="badge" href="#" target="_blank" rel="noopener">
+          <span class="dot"></span> testnet contract
+          <code id="contract-id">loading…</code>
+        </a>
+      </header>
+
+      <p class="intro">
+        A sealed-bid, uniform-price call auction. Bids stay hidden, the auctioneer
+        clears everyone at one fair price, and a <strong>zero-knowledge proof</strong>
+        attests the clearing is correct — verified by a Soroban contract using
+        Stellar's native BN254 host functions. Losing bids are never revealed.
+      </p>
+
+      <!-- edge metrics -->
+      <div class="metrics">
+        <div class="metric"><b id="m-constraints">~4,035</b><span>R1CS constraints</span></div>
+        <div class="metric"><b id="m-prove">in-browser</b><span>Groth16 proving</span></div>
+        <div class="metric"><b>self-written</b><span>BN254 verifier</span></div>
+        <div class="metric"><b>~0.0033 XLM</b><span>per on-chain verify</span></div>
+      </div>
+
+      <!-- progress rail -->
+      <ol class="rail" id="rail">
+        <li data-step="step-auction" class="active"><span>1</span>Open</li>
+        <li data-step="step-bids"><span>2</span>Seal</li>
+        <li data-step="step-clear"><span>3</span>Clear</li>
+        <li data-step="step-prove"><span>4</span>Prove</li>
+        <li data-step="step-verify"><span>5</span>Verify</li>
+      </ol>
+
+      <!-- STEP 1 — Auctioneer -->
+      <section class="card" id="step-auction">
+        <div class="card-head">
+          <span class="step">1</span>
+          <h2>Auctioneer opens the sale</h2>
+        </div>
+        <div class="card-body grid-2">
+          <label>
+            Supply (units offered)
+            <input id="supply" type="number" min="1" value="1000" />
+          </label>
+          <label>
+            Reserve price (min acceptable)
+            <input id="reserve" type="number" min="0" value="95" />
+          </label>
+        </div>
+        <p class="hint">
+          Real-world hook: a tokenized-treasury primary issuance. Prices are
+          “cents on the dollar”. The seller will not accept below the reserve.
+        </p>
+      </section>
+
+      <!-- STEP 2 — Bidders -->
+      <section class="card" id="step-bids">
+        <div class="card-head">
+          <span class="step">2</span>
+          <h2>Bidders seal their bids</h2>
+          <button class="ghost" id="reset-bids" type="button">reset sample</button>
+        </div>
+        <div class="card-body">
+          <table class="bids">
+            <thead>
+              <tr>
+                <th>Bidder</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th class="commit-col">Sealed commitment (Poseidon)</th>
+              </tr>
+            </thead>
+            <tbody id="bid-rows"></tbody>
+          </table>
+          <button class="primary" id="seal-btn" type="button">🔒 Seal bids</button>
+          <p class="hint">
+            Each bid is hashed to <code>Poseidon(price, qty, blinding, bidder)</code>.
+            Only these commitments go on-chain — the prices and quantities stay private.
+          </p>
+        </div>
+      </section>
+
+      <!-- STEP 3 — Clearing -->
+      <section class="card disabled" id="step-clear">
+        <div class="card-head">
+          <span class="step">3</span>
+          <h2>Clear at one uniform price</h2>
+        </div>
+        <div class="card-body">
+          <button class="primary" id="clear-btn" type="button" disabled>⚖ Close &amp; clear</button>
+          <div id="clearing-result" class="result hidden">
+            <div class="price-pill">
+              Uniform clearing price <strong id="clearing-price">—</strong>
+              <span class="sub">every winner pays this</span>
+            </div>
+            <table class="fills">
+              <thead>
+                <tr><th>Bidder</th><th>Price</th><th>Qty</th><th>Fill</th><th>Outcome</th></tr>
+              </thead>
+              <tbody id="fill-rows"></tbody>
+            </table>
+            <p class="totals" id="totals"></p>
+
+            <div class="curve-wrap" id="curve-wrap">
+              <div class="curve-head">
+                <h3>What the circuit will prove</h3>
+                <p>
+                  No bids are sorted in the circuit. The clearing price is pinned by
+                  <em>two monotone inequalities</em> on the demand curve — cheap to
+                  prove, impossible to fake.
+                </p>
+              </div>
+              <div id="demand-curve" class="demand-curve"></div>
+              <div class="ineq" id="ineq"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4 — Prove -->
+      <section class="card disabled" id="step-prove">
+        <div class="card-head">
+          <span class="step">4</span>
+          <h2>Prove the clearing is correct</h2>
+        </div>
+        <div class="card-body">
+          <button class="primary" id="prove-btn" type="button" disabled>
+            🧮 Generate Groth16 proof (in your browser)
+          </button>
+          <div id="prove-status" class="status"></div>
+          <div id="receipt" class="receipt hidden"></div>
+          <details id="signals-details" class="hidden">
+            <summary>Public signals submitted on-chain (20)</summary>
+            <pre id="public-signals"></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- STEP 5 — Verify -->
+      <section class="card disabled" id="step-verify">
+        <div class="card-head">
+          <span class="step">5</span>
+          <h2>Verify — locally &amp; on Stellar</h2>
+        </div>
+        <div class="card-body verify-grid">
+          <div class="verify-cell" id="local-verify">
+            <h3>Local check</h3>
+            <p class="vstate" id="local-state">—</p>
+            <small>snarkjs <code>groth16.verify</code></small>
+          </div>
+          <div class="verify-cell" id="chain-verify">
+            <h3>On Stellar testnet</h3>
+            <p class="vstate" id="chain-state">—</p>
+            <small id="chain-sub">Soroban <code>verify_clearing</code> · native BN254</small>
+          </div>
+        </div>
+        <p class="hint">
+          The same proof + public signals are sent to the live Soroban contract.
+          The chain re-runs the BN254 pairing check and returns the verdict.
+        </p>
+
+        <div class="chain-facts hidden" id="chain-facts">
+          <div class="pairing">
+            <span class="lbl">what Stellar actually runs</span>
+            <code>e(−A,B) · e(α,β) · e(vk_x,γ) · e(C,δ) = 1</code>
+          </div>
+          <ul class="facts">
+            <li><strong>Hand-written verifier</strong> — no vendored proof-system crate</li>
+            <li>Stellar <strong>native BN254</strong> host functions — one <code>pairing_check</code></li>
+            <li>Measured cost <strong id="cf-cost">32,626 stroops</strong> ≈ 0.0033 XLM per verify</li>
+            <li id="cf-tx"></li>
+          </ul>
+        </div>
+
+        <div class="audit hidden" id="audit-row">
+          <div class="audit-head">
+            <h3>Now try to cheat the chain</h3>
+            <p>
+              Keep the <em>real</em> proof, but lie about a public input before
+              re-submitting. Every lie is mathematically unprovable — watch the
+              chain reject each one.
+            </p>
+          </div>
+          <div class="audit-btns">
+            <button class="ghost" data-attack="price-up" type="button">Overstate price (+1)</button>
+            <button class="ghost" data-attack="price-down" type="button">Understate price (−1)</button>
+            <button class="ghost" data-attack="supply" type="button">Over-issue supply</button>
+            <button class="ghost" data-attack="commit" type="button">Swap a sealed bid</button>
+          </div>
+          <div class="audit-log" id="audit-log"></div>
+        </div>
+      </section>
+
+      <footer class="logbar">
+        <div class="log-head">
+          <span>auditor log</span>
+          <button class="ghost" id="clear-log" type="button">clear</button>
+        </div>
+        <pre id="log"></pre>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

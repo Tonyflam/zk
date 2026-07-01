@@ -1,0 +1,42 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "contractId": "CCLMOKDVD32QNKRXVHWLQKY7DB7O2H6ZBRZT642TMQMGIJDYLXHKMQGZ",
+  "wasmHash": "19ae68eab606937d6e83f7a78e897b39b64c20d9b8ba9cf4ebfb4ed830f17b9c",
+  "admin": "GCMYPJI77GDIQBL4CH4BHZYRTEISPRQLDYNC3RXBBH5PDIOM5XWGMCNU",
+  "nativeSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "explorer": "https://stellar.expert/explorer/testnet/contract/CCLMOKDVD32QNKRXVHWLQKY7DB7O2H6ZBRZT642TMQMGIJDYLXHKMQGZ",
+  "transactions": {
+    "deploy": "d440150ce2cf0173e0a152b7a425d03c983f5d5eb5c0e5d9bb221855ff6cc48e",
+    "initialize": "dd7f7f2bacecae1ef58c121336ebc881453dc3af9a5bcd01f733d87824bd7e93",
+    "verifyClearingHonest": "297ebf95ff1736ac069843c03e4e0085f616a306f6d8e1d0725f0dd12b691508",
+    "verifyClearingTampered": "3b687a50c069f44073e422aaf1243a7a3d259603b0113ff385fe19c787a7a120",
+    "createAuction": "9836eec3433afd48cb5312cd13cb14afb311b1ca357770142b53e9092f4d899c",
+    "commitBid": [
+      "067e12a1a0857403f3711135a7a72b3fa74fd6467da95517222274e8bf6d1d22",
+      "7a359c952cbb599edeadbc74add9aef1f6d2da98ac07aa4b492eb6c16f14a1ca",
+      "c80486189b7c61c303c3556e47b16711c97fb604c960aba7bd2e80ca9720e0a4",
+      "2f961a7cd625bd72c7515fc86fe8fb54c627450e537587537f4272f80d49f363",
+      "a40e6b7937d9227bfc94f0f305b17088829502e87034df475be4f91649be2758",
+      "2f9e7a943e23a2090ca2847d46b187dae6cb10a10a3e22cfe2793a5b6332e7b4"
+    ],
+    "close": "077199cb3d506bf210a94b51c8bb8c40f6d00663c31829a325012e92ef2ba2f5",
+    "settle": "31edb7f76886d009f97b800bbf3614364b3d1072fb4391af866edb289939c8f5",
+    "claim": [
+      "cb0c7d45025f355dad2e16ca586133cab954f37d13067c03045cd903269f6eba",
+      "fecb78e12b6c4cbb8a9872c49f030419af511300b308be0bc3ead9140dcb9cde",
+      "0ad0626d95b3555db4b46606a6e768a5c15918ecadf1814ed774304d65d5faf0",
+      "dc45570a9debbb6a61fb599bda1a6595c0b7fac060a833c6c3b4231a189d79ee",
+      "937abab0d6f7eb350ef528a515d4d3f303d33935d83f29e6401747e3a42086dd",
+      "fee89bfe8683e87d734a54d748e019443e641b9fef56126230155451955f802d"
+    ]
+  },
+  "demoAuction": {
+    "supply": 1000,
+    "reserve": 95,
+    "clearingPrice": 97,
+    "totalCleared": 1000,
+    "fills": [400, 300, 300, 0, 0, 0, 0, 0],
+    "note": "asset and quote both use the native XLM SAC for a frictionless live demo; one signer plays seller and all bidders. Production uses distinct tokens and accounts."
+  }
+}
