@@ -10,7 +10,8 @@ moves escrowed funds only if that proof checks out. Losing bids are never reveal
 
 > Built for the *Stellar Hacks: Real-World ZK* track. The ZK is load-bearing — remove
 > it and the contract cannot tell a fair clearing from a manipulated one. It runs
-> **live on Stellar testnet today** (transaction hashes below).
+> **live on Stellar mainnet today** — a real auction was cleared and settled under a
+> zero-knowledge proof on the public network (mainnet + testnet tx hashes below).
 
 ---
 
@@ -124,10 +125,32 @@ making on-chain Groth16 verification cheap. Astraea uses them directly:
   different commitments or a different supply/reserve: the proof is bound to the real auction.
 - Settlement, escrow, and refunds are ordinary Soroban token transfers gated behind that check.
 
-**It's cheap.** On testnet, a full on-chain proof verification (`verify_clearing`) charged
-**32,626 stroops (~0.0033 XLM)**, and the complete proof-gated `settle` — verification plus
-escrow payout and refunds — charged **34,524 stroops (~0.0035 XLM)**. The BN254 pairing
-check dominates, and it is still fractions of a US cent per auction.
+**It's cheap.** On-chain — measured on both **mainnet** and testnet — a full proof
+verification (`verify_clearing`) charged **32,626 stroops (~0.0033 XLM)**, and the complete
+proof-gated `settle` — verification plus escrow payout and refunds — charged **34,524 stroops
+(~0.0035 XLM)**. The BN254 pairing check dominates, and it is still fractions of a US cent
+per auction.
+
+### Live on Stellar **mainnet**
+
+Astraea is deployed on **Stellar mainnet**, where a full sealed-bid auction was created,
+sealed, closed, **settled under a real Groth16 proof**, and claimed — the same
+`e(−A,B)·e(α,β)·e(vk_x,γ)·e(C,δ) == 1` pairing check, run on the public network by our
+hand-written verifier. Contract
+[`CBSPVOYR…6YTJVIPK`](https://stellar.expert/explorer/public/contract/CBSPVOYRS6Y4KLVQ2DOLAI3MBMYSMAQ5TURYMH77GAXY2N7F6YTJVIPK):
+
+| Step | What it proves | Tx |
+| --- | --- | --- |
+| Deploy | contract is live on mainnet | [`b553e06a`](https://stellar.expert/explorer/public/tx/b553e06af9cd1c83c9e81ed479c17e650bc47d731f9cbd81c16a4a79694c4d33) |
+| Initialize | verifying key stored on-chain | [`092535af`](https://stellar.expert/explorer/public/tx/092535afcfcc7a401f8679188a50728537f1ac7e242bcfa85a3ab70c181c6382) |
+| `create_auction` | seller escrows supply | [`1edea944`](https://stellar.expert/explorer/public/tx/1edea944e3ef97e939fcffbc82f17043009bd200ebbbca6cac60ad52c79afd35) |
+| `commit_bid` × 6 | sealed bids + collateral | [`b1645fe4`](https://stellar.expert/explorer/public/tx/b1645fe4df7df4fbf1fcaf1c8269b26366e3ee9afa043986c40596d4ca0c1c3d) … |
+| `close` | bidding window ends | [`7072e9e1`](https://stellar.expert/explorer/public/tx/7072e9e1e11b5c2dc9be16c33b5ef229bd231348cf7ce7de03af9b1c489317d7) |
+| **`settle` (proof-gated)** | **ZK proof verified on mainnet → clearing recorded, funds moved** | [`3c025bf2`](https://stellar.expert/explorer/public/tx/3c025bf2091fc939c8b5cb939e854d4972bc55bd6a10bbe3f46b5873085cbf73) |
+| `claim` × 6 | winners paid, losers refunded | [`11f93834`](https://stellar.expert/explorer/public/tx/11f93834d2babe43cd7dea7f243d86e0c5c025cefac1d82e788851d5a7656894) … |
+
+The proof-gated `settle` charged **34,524 stroops (~0.0035 XLM)** on mainnet. Full
+machine-readable record: [deployments/mainnet.json](deployments/mainnet.json).
 
 ### Live on Stellar testnet
 

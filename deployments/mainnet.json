@@ -1,0 +1,46 @@
+{
+  "network": "mainnet",
+  "networkPassphrase": "Public Global Stellar Network ; September 2015",
+  "contractId": "CBSPVOYRS6Y4KLVQ2DOLAI3MBMYSMAQ5TURYMH77GAXY2N7F6YTJVIPK",
+  "wasmHash": "19ae68eab606937d6e83f7a78e897b39b64c20d9b8ba9cf4ebfb4ed830f17b9c",
+  "admin": "GCMYPJI77GDIQBL4CH4BHZYRTEISPRQLDYNC3RXBBH5PDIOM5XWGMCNU",
+  "nativeSac": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+  "explorer": "https://stellar.expert/explorer/public/contract/CBSPVOYRS6Y4KLVQ2DOLAI3MBMYSMAQ5TURYMH77GAXY2N7F6YTJVIPK",
+  "settleLedger": 63310968,
+  "transactions": {
+    "deploy": "b553e06af9cd1c83c9e81ed479c17e650bc47d731f9cbd81c16a4a79694c4d33",
+    "initialize": "092535afcfcc7a401f8679188a50728537f1ac7e242bcfa85a3ab70c181c6382",
+    "createAuction": "1edea944e3ef97e939fcffbc82f17043009bd200ebbbca6cac60ad52c79afd35",
+    "commitBid": [
+      "b1645fe4df7df4fbf1fcaf1c8269b26366e3ee9afa043986c40596d4ca0c1c3d",
+      "d836af415e376395e79aca48bde16e91894c01b400edbfd74e091c25b06d5754",
+      "5740e9b66f0fdacb71098fd6893779c9a21026f1338eb91f92e4f05cb51d1b4c",
+      "8dba658ed9427dcad7ac84c8d0138012aabc10230b569c614945181212918a9e",
+      "8246ead54e3bb3d0b23ee2368837c2f9e2f97f01160074f7e40e1c51382fcdaf",
+      "a016b0e20672676f26c94f54edd232a888fbc59340b8daadfd2d6a6824e5c284"
+    ],
+    "close": "7072e9e1e11b5c2dc9be16c33b5ef229bd231348cf7ce7de03af9b1c489317d7",
+    "settle": "3c025bf2091fc939c8b5cb939e854d4972bc55bd6a10bbe3f46b5873085cbf73",
+    "claim": [
+      "11f93834d2babe43cd7dea7f243d86e0c5c025cefac1d82e788851d5a7656894",
+      "6d321d569eea2133ff152d319b004fd8ec0203c08c884e8a1f17fb265f1068a4",
+      "a923d1ffe0ecad4f4d63bfbd83297b8ac7de48f90bbd3b2a2dfd467dd9a551de",
+      "8a048814c95b268feaf719cc27f75abd47a0de8de496abdfb79f8eabaee7df1f",
+      "c2c5fb8e3be125ee4e6c91c279fecbff1ab0e44aac712c4eb39f5360dd993768",
+      "2f88b6ea72c179fc76abf82ae11bf7983d222d5a887bd5d3cdc968fa8ed153b9"
+    ]
+  },
+  "costs": {
+    "settleStroops": 34524,
+    "settleXlm": "0.0034524",
+    "note": "The proof-gated settle runs the native BN254 Groth16 pairing check on-chain, then pays out escrow — 34,524 stroops (~0.0035 XLM), matching testnet."
+  },
+  "demoAuction": {
+    "supply": 1000,
+    "reserve": 95,
+    "clearingPrice": 97,
+    "totalCleared": 1000,
+    "fills": [400, 300, 300, 0, 0, 0, 0, 0],
+    "note": "A real sealed-bid uniform-price auction, cleared and settled on Stellar mainnet under a Groth16 ZK proof verified by our hand-written BN254 verifier. Asset and quote both use the native XLM SAC for a frictionless live demo; one signer plays seller and all bidders. Production uses distinct tokens and accounts."
+  }
+}

@@ -10,6 +10,12 @@ const WASM = `${BASE}auction_clear.wasm`;
 const ZKEY = `${BASE}auction_clear_final.zkey`;
 const VKEY = `${BASE}verification_key.json`;
 
+// Live on Stellar MAINNET — a real auction cleared + settled under a ZK proof.
+// (The interactive on-chain check below runs against testnet for a free, fast verify.)
+const MAINNET_CONTRACT = "CBSPVOYRS6Y4KLVQ2DOLAI3MBMYSMAQ5TURYMH77GAXY2N7F6YTJVIPK";
+const MAINNET_EXPLORER = `https://stellar.expert/explorer/public/contract/${MAINNET_CONTRACT}`;
+const MAINNET_SETTLE_TX = "3c025bf2091fc939c8b5cb939e854d4972bc55bd6a10bbe3f46b5873085cbf73";
+
 const SAMPLE = [
   { name: "Alice", price: 99, quantity: 400, blinding: 111111, bidder: 1001 },
   { name: "Bob", price: 98, quantity: 300, blinding: 222222, bidder: 1002 },
@@ -53,9 +59,11 @@ async function loadDeployment() {
     const res = await fetch(`${BASE}testnet.json`);
     state.deployment = await res.json();
     const id = state.deployment.contractId;
-    $("contract-id").textContent = `${id.slice(0, 6)}…${id.slice(-4)}`;
-    $("contract-badge").href = state.deployment.explorer;
-    log(`loaded deployment · contract ${id}`, "info");
+    // Header badge features the live MAINNET deployment; the interactive on-chain
+    // check below runs against testnet for a free, fast verification.
+    $("contract-id").textContent = `${MAINNET_CONTRACT.slice(0, 6)}…${MAINNET_CONTRACT.slice(-4)}`;
+    $("contract-badge").href = MAINNET_EXPLORER;
+    log(`deployment loaded · mainnet ${MAINNET_CONTRACT} · testnet ${id}`, "info");
   } catch (e) {
     $("contract-id").textContent = "offline";
     log(`could not load deployment record: ${e.message}`, "err");
@@ -250,10 +258,10 @@ async function verifyAll() {
     log(`on-chain verify_clearing returned ${ok ? "TRUE ✓ — accepted by Stellar" : "FALSE"}`, ok ? "ok" : "err");
     if (ok) {
       const vtx = state.deployment.transactions?.verifyClearingHonest;
-      if (vtx) {
-        $("cf-tx").innerHTML =
-          `Live proof already on-chain: <a href="https://stellar.expert/explorer/testnet/tx/${vtx}" target="_blank" rel="noopener">view verify_clearing tx ↗</a>`;
-      }
+      $("cf-tx").innerHTML =
+        `✅ <strong>Live on Stellar MAINNET</strong> — a real auction was settled under a ZK proof: ` +
+        `<a href="https://stellar.expert/explorer/public/tx/${MAINNET_SETTLE_TX}" target="_blank" rel="noopener">view mainnet settle tx ↗</a>` +
+        (vtx ? ` · <a href="https://stellar.expert/explorer/testnet/tx/${vtx}" target="_blank" rel="noopener">testnet verify_clearing ↗</a>` : "");
       $("chain-facts").classList.remove("hidden");
       $("audit-row").classList.remove("hidden");
       setRail(5);

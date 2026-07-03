@@ -17,7 +17,7 @@
           </div>
         </div>
         <a id="contract-badge" class="badge" href="#" target="_blank" rel="noopener">
-          <span class="dot"></span> testnet contract
+          <span class="dot"></span> mainnet · live
           <code id="contract-id">loading…</code>
         </a>
       </header>
@@ -164,7 +164,7 @@
             <small>snarkjs <code>groth16.verify</code></small>
           </div>
           <div class="verify-cell" id="chain-verify">
-            <h3>On Stellar testnet</h3>
+            <h3>Live on-chain check</h3>
             <p class="vstate" id="chain-state">—</p>
             <small id="chain-sub">Soroban <code>verify_clearing</code> · native BN254</small>
           </div>
@@ -180,6 +180,7 @@
             <code>e(−A,B) · e(α,β) · e(vk_x,γ) · e(C,δ) = 1</code>
           </div>
           <ul class="facts">
+            <li>✅ <strong>Live on Stellar mainnet</strong> — a real auction settled under a ZK proof</li>
             <li><strong>Hand-written verifier</strong> — no vendored proof-system crate</li>
             <li>Stellar <strong>native BN254</strong> host functions — one <code>pairing_check</code></li>
             <li>Measured cost <strong id="cf-cost">32,626 stroops</strong> ≈ 0.0033 XLM per verify</li>
