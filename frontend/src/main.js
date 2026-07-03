@@ -15,6 +15,7 @@ const VKEY = `${BASE}verification_key.json`;
 const MAINNET_CONTRACT = "CBSPVOYRS6Y4KLVQ2DOLAI3MBMYSMAQ5TURYMH77GAXY2N7F6YTJVIPK";
 const MAINNET_EXPLORER = `https://stellar.expert/explorer/public/contract/${MAINNET_CONTRACT}`;
 const MAINNET_SETTLE_TX = "3c025bf2091fc939c8b5cb939e854d4972bc55bd6a10bbe3f46b5873085cbf73";
+const MAINNET_TAMPER_TX = "37c38facb5f876f5b9f30fc0cd5e8c04084d97de663116f55677e759a11ee96e";
 
 const SAMPLE = [
   { name: "Alice", price: 99, quantity: 400, blinding: 111111, bidder: 1001 },
@@ -257,11 +258,11 @@ async function verifyAll() {
       `<a href="${state.deployment.explorer}" target="_blank" rel="noopener">view contract on stellar.expert ↗</a>`;
     log(`on-chain verify_clearing returned ${ok ? "TRUE ✓ — accepted by Stellar" : "FALSE"}`, ok ? "ok" : "err");
     if (ok) {
-      const vtx = state.deployment.transactions?.verifyClearingHonest;
       $("cf-tx").innerHTML =
         `✅ <strong>Live on Stellar MAINNET</strong> — a real auction was settled under a ZK proof: ` +
-        `<a href="https://stellar.expert/explorer/public/tx/${MAINNET_SETTLE_TX}" target="_blank" rel="noopener">view mainnet settle tx ↗</a>` +
-        (vtx ? ` · <a href="https://stellar.expert/explorer/testnet/tx/${vtx}" target="_blank" rel="noopener">testnet verify_clearing ↗</a>` : "");
+        `<a href="https://stellar.expert/explorer/public/tx/${MAINNET_SETTLE_TX}" target="_blank" rel="noopener">settle tx ↗</a>` +
+        ` · and a <strong>falsified clearing is rejected</strong> on mainnet too: ` +
+        `<a href="https://stellar.expert/explorer/public/tx/${MAINNET_TAMPER_TX}" target="_blank" rel="noopener">tampered → false ↗</a>`;
       $("chain-facts").classList.remove("hidden");
       $("audit-row").classList.remove("hidden");
       setRail(5);

@@ -136,13 +136,17 @@ per auction.
 Astraea is deployed on **Stellar mainnet**, where a full sealed-bid auction was created,
 sealed, closed, **settled under a real Groth16 proof**, and claimed — the same
 `e(−A,B)·e(α,β)·e(vk_x,γ)·e(C,δ) == 1` pairing check, run on the public network by our
-hand-written verifier. Contract
+hand-written verifier. The full cheat-proof gate is live there too: on mainnet the honest
+proof verifies **true**, and a **falsified clearing price is rejected (false)** by the
+on-chain verifier — not a demo rail, the public network. Contract
 [`CBSPVOYR…6YTJVIPK`](https://stellar.expert/explorer/public/contract/CBSPVOYRS6Y4KLVQ2DOLAI3MBMYSMAQ5TURYMH77GAXY2N7F6YTJVIPK):
 
 | Step | What it proves | Tx |
 | --- | --- | --- |
 | Deploy | contract is live on mainnet | [`b553e06a`](https://stellar.expert/explorer/public/tx/b553e06af9cd1c83c9e81ed479c17e650bc47d731f9cbd81c16a4a79694c4d33) |
 | Initialize | verifying key stored on-chain | [`092535af`](https://stellar.expert/explorer/public/tx/092535afcfcc7a401f8679188a50728537f1ac7e242bcfa85a3ab70c181c6382) |
+| `verify_clearing` (honest) → **true** | native BN254 proof verified on mainnet | [`bdc0f58c`](https://stellar.expert/explorer/public/tx/bdc0f58c778ead42f3e2409d86d9cc4e8a71f8b3d6bddb94cc3b88362769c010) |
+| `verify_clearing` (tampered price) → **false** | verifier rejects a falsified clearing on mainnet | [`37c38fac`](https://stellar.expert/explorer/public/tx/37c38facb5f876f5b9f30fc0cd5e8c04084d97de663116f55677e759a11ee96e) |
 | `create_auction` | seller escrows supply | [`1edea944`](https://stellar.expert/explorer/public/tx/1edea944e3ef97e939fcffbc82f17043009bd200ebbbca6cac60ad52c79afd35) |
 | `commit_bid` × 6 | sealed bids + collateral | [`b1645fe4`](https://stellar.expert/explorer/public/tx/b1645fe4df7df4fbf1fcaf1c8269b26366e3ee9afa043986c40596d4ca0c1c3d) … |
 | `close` | bidding window ends | [`7072e9e1`](https://stellar.expert/explorer/public/tx/7072e9e1e11b5c2dc9be16c33b5ef229bd231348cf7ce7de03af9b1c489317d7) |

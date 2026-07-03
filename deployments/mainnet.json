@@ -10,6 +10,8 @@
   "transactions": {
     "deploy": "b553e06af9cd1c83c9e81ed479c17e650bc47d731f9cbd81c16a4a79694c4d33",
     "initialize": "092535afcfcc7a401f8679188a50728537f1ac7e242bcfa85a3ab70c181c6382",
+    "verifyClearingHonest": "bdc0f58c778ead42f3e2409d86d9cc4e8a71f8b3d6bddb94cc3b88362769c010",
+    "verifyClearingTampered": "37c38facb5f876f5b9f30fc0cd5e8c04084d97de663116f55677e759a11ee96e",
     "createAuction": "1edea944e3ef97e939fcffbc82f17043009bd200ebbbca6cac60ad52c79afd35",
     "commitBid": [
       "b1645fe4df7df4fbf1fcaf1c8269b26366e3ee9afa043986c40596d4ca0c1c3d",
@@ -33,7 +35,9 @@
   "costs": {
     "settleStroops": 34524,
     "settleXlm": "0.0034524",
-    "note": "The proof-gated settle runs the native BN254 Groth16 pairing check on-chain, then pays out escrow — 34,524 stroops (~0.0035 XLM), matching testnet."
+    "verifyClearingStroops": 32626,
+    "verifyClearingXlm": "0.0032626",
+    "note": "The proof-gated settle runs the native BN254 Groth16 pairing check on-chain, then pays out escrow — 34,524 stroops (~0.0035 XLM), matching testnet. A standalone verify_clearing pairing check costs 32,626 stroops (~0.0033 XLM): on mainnet the honest proof returns true (tx bdc0f58c) and a tampered clearing price returns false (tx 37c38fac) — the full cheat-proof gate, live on the public network."
   },
   "demoAuction": {
     "supply": 1000,

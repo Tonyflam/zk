@@ -57,12 +57,13 @@ Those two facts alone uniquely pin the price — and they're **cheap** to prove.
 
 ## Live on Stellar MAINNET
 
-Not slideware — a real sealed-bid auction was **cleared and settled under a Groth16 ZK proof on Stellar mainnet**, verified on-chain by our hand-written BN254 verifier.
+Not slideware — a real sealed-bid auction was **cleared and settled under a Groth16 ZK proof on Stellar mainnet**, verified on-chain by our hand-written BN254 verifier. The full cheat-proof gate runs on the public network: an honest proof verifies **true**, and a **falsified clearing price is rejected (false)**.
 
 | | |
 | --- | --- |
 | **Mainnet contract** | [`CBSPVOYR…6YTJVIPK`](https://stellar.expert/explorer/public/contract/CBSPVOYRS6Y4KLVQ2DOLAI3MBMYSMAQ5TURYMH77GAXY2N7F6YTJVIPK) |
 | **Proof-gated `settle` (mainnet)** | [`3c025bf2…`](https://stellar.expert/explorer/public/tx/3c025bf2091fc939c8b5cb939e854d4972bc55bd6a10bbe3f46b5873085cbf73) — ZK proof verified on-chain → funds moved |
+| **Cheat rejected (mainnet)** | honest `verify_clearing` → **true** ([`bdc0f58c…`](https://stellar.expert/explorer/public/tx/bdc0f58c778ead42f3e2409d86d9cc4e8a71f8b3d6bddb94cc3b88362769c010)) · tampered price → **false** ([`37c38fac…`](https://stellar.expert/explorer/public/tx/37c38facb5f876f5b9f30fc0cd5e8c04084d97de663116f55677e759a11ee96e)) |
 | **`settle` cost** | **34,524 stroops (~0.0035 XLM)** — a fraction of a US cent |
 | **Lifecycle on mainnet** | deploy · initialize · create · 6× commit · close · **settle (proof)** · 6× claim |
 | **Also live on testnet** | [`CCLMOKDV…LXHKMQGZ`](https://stellar.expert/explorer/testnet/contract/CCLMOKDVD32QNKRXVHWLQKY7DB7O2H6ZBRZT642TMQMGIJDYLXHKMQGZ) (honest + tampered verify demos) |
@@ -92,7 +93,7 @@ Auctioneer clears at uniform price p*     │
 - **Proving system:** Groth16 over BN254 (snarkjs), constant-size proofs, in-browser prover
 - **Smart contract:** Rust + `soroban-sdk` 26, native `env.crypto().bn254()` pairing, hand-written Groth16 verifier
 - **Frontend:** Vite 6, client-side snarkjs proving, live RPC verification against the deployed contract
-- **Network:** Stellar Testnet / Soroban
+- **Network:** Stellar **Mainnet** + Testnet / Soroban
 
 ## Real-world use cases
 
@@ -117,7 +118,7 @@ cd contracts/astraea && cargo test            # on-chain verifier + full settlem
 ## What's next
 
 - Support larger bid sets and batched commitments.
-- Mainnet deployment with a production token adapter.
+- A production token adapter (distinct asset + quote tokens) and multi-party accounts — the mainnet contract itself is already live.
 - A permissionless auction factory so anyone can launch a verifiably-fair auction.
 
 ---
